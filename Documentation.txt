@@ -1,0 +1,25 @@
+Start by running the tests in tests/
+PYTHONPATH=. uv run python -m pytest tests/
+
+Run individual notebooks from 1 -> 6
+Audit Defense: Scientific Reasoning
+
+When asked to defend your work, use these arguments based on your implementation:
+Manual Numerical Methods: "We implemented gaussian_elimination and bisection_method manually to ensure a deep understanding of numerical stability and convergence, rather than relying on black-box libraries like SciPy. We verified our manual results against NumPy to prove correctness."
+
+Threshold-Based Optimization: "We used a threshold-based algorithm because it mirrors actual agronomic practice (the 'Wilting Point'). It minimizes pump energy and water waste by only intervening when the physical model predicts moisture will drop below the safety threshold."
+
+Error Propagation: "In Level 2, we proved that even a 2% sensor noise leads to significant errors in liters pumped. This provided the scientific justification for our Level 4 cleaning process, where we explicitly imputed faulty sensor data using zone-specific means."
+
+RK4 vs. Euler: "For the soil-water differential equations, we implemented Runge-Kutta (RK4) because it provides higher-order accuracy (O(h4)O(h4)) compared to the Euler method (O(h)O(h)), making our 30-day simulations more reliable over longer time steps."
+
+Structure of the Notebook:
+1. System Initialization: Import all modules from src.
+
+2. Automated Pipeline: Load and clean data using data_cleaning.py.
+
+3. Cross-Zone Simulation: Loop through all three zones (A, B, and C) using your threshold optimization.
+
+4. The Comparison Report: Run the run_comparison function for all zones.
+
+5. Final Recommendation: Display a table showing if Zone A, B, or C needs water today.
